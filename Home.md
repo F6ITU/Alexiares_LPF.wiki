@@ -1,6 +1,6 @@
 Welcome to the Alexiares_LPF wiki!
 
-#Alexiares_lpf
+# Alexiares_lpf
 {{Boite|titre= |arrondi=5px|bordure=seagreen|fond=honeydew|flotte=left|couleurTitre=mediumseagreen|largeur=68% }} *- '''Alexiares_lpf (Ἀλεξιάρης )''' : Filtre passe-bas de puissance. Se connecte à Alexandrie ou à Alexi2C. Filtre la sortie d'un amplificateur HF de puissance. Format 10x15cm
 
  - Dans la mythologie Grecque, Alexiare est le fils [https://openhpsdr.org/wiki/index.php?title=HERCULES d'Hercule] et Projets:Lab:2017:Peripheriques_Angelia#H.C3.A9b.C3.A9. Gardien de l'Olympe, Alexiares avait un frère, [https://openhpsdr.org/wiki/index.php?title=ANICETUS Anikêtos], nom de code d'un filtre préselecteur (réception) de la famille OpenHPSDR, inspiré du frontend utilisé sur les transceiver Hilberling. Anicetus n'a jamais été mis au point de manière définitive.
@@ -8,7 +8,7 @@ Welcome to the Alexiares_LPF wiki!
 
 File:LPF_Up.png File:Alexiares_LPF_schem.PNG
 
-##Ressources
+## Ressources
 
 L'ensemble des fichiers KiCAD est disponible sur [https://github.com/F6ITU/Alexiares_LPF/tree/lpfV4 la branche V4 du dépot] (ou la la branche master régulièrement mise à jour)
 
