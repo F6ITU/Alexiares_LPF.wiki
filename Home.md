@@ -72,7 +72,7 @@ De l'autre coté de la carte, soudez les condensateurs HF 500V. Attention, ces V
 ![montage des condensateurs haute tension](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Capa_HF.jpg)
 
 Si vous ne parvenez pas à vous procurer la valeur exacte du condensateur, associez plusieurs composant en parallèle afin d'atteindre la valeur désirée. Les empreintes peuvent aisément accueillir deux composants posés sur la tranche. Trois condensateurs en parallèle est un maximum qui demande un peu d'attention au moment de braser les contacts
-https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Lpf_condos2.jpg
+![association parallèle des condensateurs de puissance](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Lpf_condos2.jpg)
 
 Il ne reste plus qu'à installer les inductances, en T50 pour les transceivers "petite puissance", en T68 pour les émetteurs de 100 à 150 W PEP.Les versions 150 W seront bobinées avec un fil de 8 dixième, hormis pour toutes les bandes "hautes" qui utilisent des tores T68-10. Pour ces inductance à faible nombre de spires, il est plus simple d'utiliser deux fils de 6 dixièmes bobinés en parallèle (technique "deux fils en main"). Ainsi ,la répartition du fil sur le tore est plus uniforme et le réglage de la self est grandement facilité.
 
