@@ -2,12 +2,12 @@
 Welcome to the Alexiares_LPF wiki!
 
 # Alexiares_lpf
-{{Boite|titre= |arrondi=5px|bordure=seagreen|fond=honeydew|flotte=left|couleurTitre=mediumseagreen|largeur=68% }} *- '''Alexiares_lpf (Ἀλεξιάρης )''' : Filtre passe-bas de puissance. Se connecte à Alexandrie ou à Alexi2C. Filtre la sortie d'un amplificateur HF de puissance. Format 10x15cm
+ **Alexiares_lpf (Ἀλεξιάρης )** : Filtre passe-bas de puissance. Se connecte à Alexandrie ou à Alexi2C. Filtre la sortie d'un amplificateur HF de puissance. Format 10x15cm
 
- - Dans la mythologie Grecque, Alexiare est le fils d'Hercule et d'Hébé.  Gardien de l'Olympe, Alexiares avait un frère, ANICETUS (Anikêtos(, nom de code d'un filtre préselecteur (réception) de la famille OpenHPSDR, inspiré du frontend utilisé sur les transceiver Hilberling. Anicetus n'a jamais été mis au point de manière définitive.
+  Dans la mythologie Grecque, Alexiare est le fils d'Hercule et d'Hébé.  Gardien de l'Olympe, Alexiares avait un frère, ANICETUS (Anikêtos(, nom de code d'un filtre préselecteur (réception) de la famille OpenHPSDR, inspiré du frontend utilisé sur les transceiver Hilberling. Anicetus n'a jamais été mis au point de manière définitive.
 
 
-		https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Alexiares_LPF_schem.PNG
+![schéma du lpf Alexiares](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Alexiares_LPF_schem.png)
 
 ## Ressources
 
@@ -40,8 +40,7 @@ En fonction des commandes délivrées par la carte Alexandrie, les relais de cha
 Pour plus d'informations, se reporter au [code originel de Phil Harman vk6ph](https://github.com/TAPR/OpenHPSDR-Firmware/tree/master/Protocol%201/Mercury/Source/Archive/Mercury%20V2)
 
 N.B. Si l’option « manual » est cochée, les filtres sont commutés en respectant la table de fréquence paramétrée dans les tableaux situés dans ce même écran de réglage.
-![customisation des bandes](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Alex_param_soft.PNG)
-https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Alex_param_soft.PNG
+![customisation des bandes](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Alex_param_soft.png)
 
 La version originelle d'Alexiares intégrait un filtre 64 MHz permanent, non commuté, en série avec le lpf. Ce filtre a été ré-intégré comme une bande à part entière dans cette version.
 
@@ -60,24 +59,24 @@ Il est tout à fait possible d’utiliser des capas 500V céramique multicouche 
 ## Réalisation
 
    Soudez les 13 relais D2n 12v, le connecteurs IDC coudé, les 3 connecteurs coudés SMA. Vérifiez, avant de braser toutes les pattes des relais, que le boitier soit bien plaqué sur le corps du pcb
-![les relais](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/IMG_8963.JPG)
+![les relais](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/IMG_8963.jpg)
 
 Soudez la totalité des ferrites coté inférieur, les condensateurs de découplage, puis les diodes de roue libre.  En soudant les diodes, prenez garde au sens de branchement : la cathode (la barre) se trouve du coté opposé à celui de la piste de commande (celle qui aboutit à la perle de ferrite en 0805)
-![le découplage](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Decouplage.JPG)
+![le découplage](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Decouplage.jpg)
 Avec une petite alimentation équipée de deux pointes de touche (pos., neg.), 
 Injectez une tension de 12V environ sur l’œillet du connecteur J1 marqué « 12Vcc » sur la face inférieure, et « + » sur la face supérieure
 avec l’autre pointe de touche (négatif) faites contact avec les entrées de commande de ce même connecteur : 10m, 15m, 20m, 40m etc (sauf les contacts marqués gnd, bien entendu). Chaque test doit faire entendre le cliquètement caractéristique des contacts des relais qui se ferment.
 En cas de non-réponse d’un des filtres -absence de bruit- vérifiez le sens de la diode de roue libre, la qualité de la brasure du ferrite inséré dans chaque ligne d’alimentation ou l’absence de pont de soudure sur les condensateurs de découplage.
 
 De l'autre coté de la carte, soudez les condensateurs HF 500V. Attention, ces Vishay ne sont pas "marqués" comme le sont les ATC. Procédez valeur par valeur, progressivement, en cochant chaque référence de la BOM interactive une fois le composant soudé.
-![montage des condensateurs haute tension](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Capa_HF.JPG)
+![montage des condensateurs haute tension](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Capa_HF.jpg)
 
 Si vous ne parvenez pas à vous procurer la valeur exacte du condensateur, associez plusieurs composant en parallèle afin d'atteindre la valeur désirée. Les empreintes peuvent aisément accueillir deux composants posés sur la tranche. Trois condensateurs en parallèle est un maximum qui demande un peu d'attention au moment de braser les contacts
-https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Lpf condos2.jpg
+https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Lpf_condos2.jpg
 
 Il ne reste plus qu'à installer les inductances, en T50 pour les transceivers "petite puissance", en T68 pour les émetteurs de 100 à 150 W PEP.Les versions 150 W seront bobinées avec un fil de 8 dixième, hormis pour toutes les bandes "hautes" qui utilisent des tores T68-10. Pour ces inductance à faible nombre de spires, il est plus simple d'utiliser deux fils de 6 dixièmes bobinés en parallèle (technique "deux fils en main"). Ainsi ,la répartition du fil sur le tore est plus uniforme et le réglage de la self est grandement facilité.
 
-![le bobinage des tores](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Tores_lpf.JPG)
+![le bobinage des tores](https://github.com/F6ITU/Alexiares_LPF/blob/master/images/Tores_lpf.jpg)
 
 Reportez vous au schéma du filtre, et bobinez chaque tore en utilisant le nombre de spires et les longueurs de fil recommandés par le logiciel ["Mini Tore calculateur" de DL5SWB](http://www.dl0hst.de/mini-ringkern-rechner.htm)
 
