@@ -25,7 +25,7 @@ fichier pdf du schéma général,
 courbes de caractéristiques du filtre "IRL" relevées à l'analyseur vectoriel.
 Ce pcb est un "quatre couches" donc une consacrée à l'alimentation des relais. Une série de vias en "stitching" sépare franchement chaque section de filtre.
 
-'''Principe de fonctionnement''' En fonction des commandes délivrées par la carte Alexandrie, les relais de chaque section de filtre sont activés automatiquement en fonction de la fréquence de travail. Il est important de noter qu’il existe deux modes de commandes, choix devant être effectué sous l’onglet «Alex/ hpf/lpf ». Si l’option « firmware est cochée, les filtres sont commutés selon la table indiquée ci-dessous.
+## Principe de fonctionnement En fonction des commandes délivrées par la carte Alexandrie, les relais de chaque section de filtre sont activés automatiquement en fonction de la fréquence de travail. Il est important de noter qu’il existe deux modes de commandes, choix devant être effectué sous l’onglet «Alex/ hpf/lpf ». Si l’option « firmware est cochée, les filtres sont commutés selon la table indiquée ci-dessous.
 
 begin
 if (frequency > 29700000) LPF <= 7'b0010000; // > 10m so use 6m LPF else if (frequency > 21450000) LPF <= 7'b0100000; // > 15m so use 12/10m LPF else if (frequency > 14350000) LPF <= 7'b1000000; // > 20m so use 17/15m LPF else if (frequency > 7300000) LPF <= 7'b0000001; // > 40m so use 30/20m LPF
@@ -40,7 +40,7 @@ File:Alex_param_soft.PNG
 
 La version originelle d'Alexiares intégrait un filtre 64 MHz permanent, non commuté, en série avec le lpf. Ce filtre a été ré-intégré comme une bande à part entière dans cette version.
 
-'''BOM'''
+## BOM
 
 Une BOM détaillée des condensateurs spécifiquement utilisés dans les filtres est disponible [https://github.com/F6ITU/Alexiares_LPF/blob/master/Bom%20ATC_B.xlsx au format XLS]
 
@@ -50,7 +50,7 @@ Les Vishay sont moins coûteux et offrent peu ou prou les mêmes performances qu
 
 Il est tout à fait possible d’utiliser des capas 500V céramique multicouche format 1206 qualité NP0 au moins pour toutes les bandes basses jusqu’à 21 MHz si l’on souhaite alléger la facture finale (condensateurs de marque Johanson, vendus par Mouser). Le facteur de qualité des filtres s'en ressentira nécessairement.
 
-'''Réalisation'''
+## Réalisation
 
    Soudez les 13 relais D2n 12v, le connecteurs IDC coudé, les 3 connecteurs coudés SMA. Vérifiez, avant de braser toutes les pattes des relais, que le boitier soit bien plaqué sur le corps du pcb
 File:IMG 8963.JPG
