@@ -1,48 +1,55 @@
+
 Welcome to the Alexiares_LPF wiki!
 
 # Alexiares_lpf
 {{Boite|titre= |arrondi=5px|bordure=seagreen|fond=honeydew|flotte=left|couleurTitre=mediumseagreen|largeur=68% }} *- '''Alexiares_lpf (Ἀλεξιάρης )''' : Filtre passe-bas de puissance. Se connecte à Alexandrie ou à Alexi2C. Filtre la sortie d'un amplificateur HF de puissance. Format 10x15cm
 
- - Dans la mythologie Grecque, Alexiare est le fils [https://openhpsdr.org/wiki/index.php?title=HERCULES d'Hercule] et Projets:Lab:2017:Peripheriques_Angelia#H.C3.A9b.C3.A9. Gardien de l'Olympe, Alexiares avait un frère, [https://openhpsdr.org/wiki/index.php?title=ANICETUS Anikêtos], nom de code d'un filtre préselecteur (réception) de la famille OpenHPSDR, inspiré du frontend utilisé sur les transceiver Hilberling. Anicetus n'a jamais été mis au point de manière définitive.
-{{BoiteFin}}
+ - Dans la mythologie Grecque, Alexiare est le fils d'Hercule et d'Hébé.  Gardien de l'Olympe, Alexiares avait un frère, ANICETUS (Anikêtos(, nom de code d'un filtre préselecteur (réception) de la famille OpenHPSDR, inspiré du frontend utilisé sur les transceiver Hilberling. Anicetus n'a jamais été mis au point de manière définitive.
 
-File:LPF_Up.png File:Alexiares_LPF_schem.PNG
+
+Alexiares_LPF_schem.PNG
 
 ## Ressources
 
-L'ensemble des fichiers KiCAD est disponible sur [https://github.com/F6ITU/Alexiares_LPF/tree/lpfV4 la branche V4 du dépot] (ou la la branche master régulièrement mise à jour)
+L'ensemble des fichiers KiCAD est disponible sur [https://github.com/F6ITU/Alexiares_LPF/tree/lpfV4](https://github.com/F6ITU/Alexiares_LPF/tree/lpfV4) la branche V4 du dépot (ou la la branche master régulièrement mise à jour)
 
-La [https://github.com/F6ITU/Alexiares_LPF/tree/lpfV4/BOM BOM interactive], nécessaire à l'assemblage pas à pas de la carte, ainsi que la BOM de commande Mouser sont disponible sur ce même dépôt.
+La  [ BOM interactive](https://github.com/F6ITU/Alexiares_LPF/tree/lpfV4/BOM), nécessaire à l'assemblage pas à pas de la carte, ainsi que la BOM de commande Mouser sont disponible sur ce même dépôt.
 
-Ainsi que [https://github.com/F6ITU/Alexiares_LPF/tree/lpfV4/Gerber les fichiers Gerber] nécessaire à la production en série du pcb
+Ainsi que [les fichiers Gerber ](https://github.com/F6ITU/Alexiares_LPF/tree/lpfV4/Gerber) nécessaire à la production en série du pcb
 
 Un répertoire "images" regroupe tous les documents graphiques du projet :
 
-vue 3D de la carte,
-captures d'écran des différentes plans du pcb,
-photographie du projet achevé,
-fichier pdf du schéma général,
-courbes de caractéristiques du filtre "IRL" relevées à l'analyseur vectoriel.
+ - vue 3D de la carte,
+ - captures d'écran des différentes plans du pcb,
+ - photographie du projet achevé,
+ - fichier pdf du schéma général,
+ - courbes de caractéristiques du filtre "IRL" relevées à l'analyseur
+   vectoriel.
+
 Ce pcb est un "quatre couches" donc une consacrée à l'alimentation des relais. Une série de vias en "stitching" sépare franchement chaque section de filtre.
 
-## Principe de fonctionnement En fonction des commandes délivrées par la carte Alexandrie, les relais de chaque section de filtre sont activés automatiquement en fonction de la fréquence de travail. Il est important de noter qu’il existe deux modes de commandes, choix devant être effectué sous l’onglet «Alex/ hpf/lpf ». Si l’option « firmware est cochée, les filtres sont commutés selon la table indiquée ci-dessous.
+## Principe de fonctionnement 
+
+En fonction des commandes délivrées par la carte Alexandrie, les relais de chaque section de filtre sont activés automatiquement en fonction de la fréquence de travail. Il est important de noter qu’il existe deux modes de commandes, choix devant être effectué sous l’onglet «Alex/ hpf/lpf ». Si l’option « firmware est cochée, les filtres sont commutés selon la table indiquée ci-dessous.
 
 begin
 if (frequency > 29700000) LPF <= 7'b0010000; // > 10m so use 6m LPF else if (frequency > 21450000) LPF <= 7'b0100000; // > 15m so use 12/10m LPF else if (frequency > 14350000) LPF <= 7'b1000000; // > 20m so use 17/15m LPF else if (frequency > 7300000) LPF <= 7'b0000001; // > 40m so use 30/20m LPF
 else if (frequency > 4000000) LPF <= 7'b0000010; // > 80m so use 60/40m LPF else if (frequency > 2000000) LPF <= 7'b0000100; // > 160m so use 80m LPF
 else LPF <= 7'b0001000; // < 2MHz so use 160m LPF end
 
-Pour plus d'informations, se reporter au [https://github.com/TAPR/OpenHPSDR-Firmware/tree/master/Protocol%201/Mercury/Source/Archive/Mercury%20V2 code originel de Phil Harman vk6ph]
+Pour plus d'informations, se reporter au [code originel de Phil Harman vk6ph](https://github.com/TAPR/OpenHPSDR-Firmware/tree/master/Protocol%201/Mercury/Source/Archive/Mercury%20V2)
 
-Si l’option « manual » est cochée, les filtres sont commutés en respectant la table de fréquence paramétrée dans les tableaux situés dans ce même écran de réglage.
+N.B. Si l’option « manual » est cochée, les filtres sont commutés en respectant la table de fréquence paramétrée dans les tableaux situés dans ce même écran de réglage.
 
 File:Alex_param_soft.PNG
 
 La version originelle d'Alexiares intégrait un filtre 64 MHz permanent, non commuté, en série avec le lpf. Ce filtre a été ré-intégré comme une bande à part entière dans cette version.
 
+Ajoutons que biens souvent un lpf 65MHz est soit intégré à la carte principale du SDR, soit peut être ajouté sur un étage "bas niveau", dans le but de jouer le rôle de filtre anti-aliasing.
+
 ## BOM
 
-Une BOM détaillée des condensateurs spécifiquement utilisés dans les filtres est disponible [https://github.com/F6ITU/Alexiares_LPF/blob/master/Bom%20ATC_B.xlsx au format XLS]
+Une BOM détaillée des condensateurs spécifiquement utilisés dans les filtres est disponible https://github.com/F6ITU/Alexiares_LPF/blob/master/Bom%20ATC_B.xlsx au format XLS]
 
 On peut utiliser soit des condensateurs 500 V porcelaine (ATC) assez coûteux (environ 2 euros pièce), soit des condensateurs multicouche 500V ou 1kV prévus pour travailler en HF, de la série Vishay "Quad HiFreq" (format 1111, disponibles chez Farnell et Mouser).
 
@@ -73,9 +80,9 @@ Il ne reste plus qu'à installer les inductances, en T50 pour les transceivers "
 
 File:Tores lpf.JPG
 
-Reportez vous au schéma du filtre, et bobinez chaque tore en utilisant le nombre de spires et les longueurs de fil recommandés par le logiciel [http://www.dl0hst.de/mini-ringkern-rechner.htm |"Mini Tore calculateur" de DL5SWB]
+Reportez vous au schéma du filtre, et bobinez chaque tore en utilisant le nombre de spires et les longueurs de fil recommandés par le logiciel ["Mini Tore calculateur" de DL5SWB](http://www.dl0hst.de/mini-ringkern-rechner.htm)
 
-Ajustez ensuite précisément chaque self à la valeur exacte indiquée dans le schéma à l'aide d'un capacimètre ou d'un VNA. Une fois la valeur atteinte, bloquez les spires au vernis. Ce vernis a tendance à accroître la réactance (capacitive) de la self. Il est conseillé de régler l'inductance à 1 ou 2 nH en dessous de sa valeur indiquée dans la BOM interactive.
+Ajustez ensuite précisément chaque self à la valeur exacte indiquée dans le schéma à l'aide d'un capacimètre ou d'un VNA. Une fois la valeur atteinte, bloquez les spires au vernis. Ce vernis a tendance à accroître la réactance (capacitive) de la self. Il est conseillé de ***régler l'inductance à 1 ou 2 nH en dessous de sa valeur indiquée*** dans la BOM interactive. L'inductance retrouvera sa valeur exacte après séchage du vernis.
 
 Il est également conseillé de régler le capacimètre ou le VNA à la fréquence exacte du "roll off" du filtre en cours de montage, ce qui implique sept étalonnages successifs pour chaque bande couverte par le LPF.
 
